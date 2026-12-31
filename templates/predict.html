@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Predict | PlaceWise</title><link rel="stylesheet" href="{{ url_for('static', filename='predict.css') }}"></head>
+<body>
+<header class="navbar">
+  <a class="brand" href="/"><span class="brand-mark">P</span> Place<span>Wise</span></a>
+  <nav>
+    <a class="{{ 'active' if active == 'home' else '' }}" href="/">Home</a>
+    <a class="{{ 'active' if active == 'about' else '' }}" href="/about">About</a>
+    <a class="{{ 'active' if active == 'methodology' else '' }}" href="/methodology">Methodology</a>
+    <a class="{{ 'active' if active == 'predict' else '' }}" href="/predict">Predict</a>
+    <a class="{{ 'active' if active == 'contact' else '' }}" href="/contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="/predict">Try prediction <span>↗</span></a>
+</header>
+
+<main class="predict-wrap">
+<section class="predict-heading"><div class="eyebrow">PLACEMENT READINESS CHECK</div><h1>Build your student <em>profile.</em></h1><p>Enter your details below to get a prediction from the trained SVC classification model.</p></section>
+{% if prediction %}
+<section class="result-card {{ 'success' if is_placed else 'caution' }}">
+  <div class="result-symbol">{{ '✓' if is_placed else '↗' }}</div>
+  <div><span class="result-label">YOUR MODEL PREDICTION</span><h2>{{ prediction }}</h2><p>{{ 'The model classified the entered profile as class 1.' if is_placed else 'The model classified the entered profile as class 0. Consider strengthening your preparation.' }}</p></div>
+</section>
+{% endif %}
+{% if error %}<div class="error-message">⚠ {{ error }}</div>{% endif %}
+<form class="form-card" method="POST" action="/predict">
+  <div class="form-section-title"><span>01</span><div><h2>Academic information</h2><p>Your academic background</p></div></div>
+  <div class="form-grid">
+    <label>Branch<select name="branch" required>{% for b in branches %}<option value="{{ b }}" {% if form_data.get('branch', 'CE') == b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></label>
+    <label>College tier<select name="college_tier" required>{% for t in ['Tier-1','Tier-2','Tier-3'] %}<option value="{{ t }}" {% if form_data.get('college_tier', 'Tier-2') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    <label>CGPA <small>0 to 10</small><input type="number" name="cgpa" min="0" max="10" step="0.01" value="{{ form_data.get('cgpa','6.48') }}" required></label>
+    <label>Number of backlogs<input type="number" name="backlogs" min="0" step="1" value="{{ form_data.get('backlogs','0') }}" required></label>
+  </div>
+  <div class="form-section-title"><span>02</span><div><h2>Skills and performance</h2><p>Enter values using the same scale as your training dataset</p></div></div>
+  <div class="form-grid">
+    <label>Coding skills<input type="number" name="coding_skills" step="0.1" value="{{ form_data.get('coding_skills','5.2') }}" required></label>
+    <label>DSA score<input type="number" name="dsa_score" step="0.1" value="{{ form_data.get('dsa_score','3.1') }}" required></label>
+    <label>Aptitude score<input type="number" name="aptitude_score" step="0.1" value="{{ form_data.get('aptitude_score','48.4') }}" required></label>
+    <label>Communication skills<input type="number" name="communication_skills" step="0.1" value="{{ form_data.get('communication_skills','5.0') }}" required></label>
+    <label>ML knowledge<input type="number" name="ml_knowledge" step="0.1" value="{{ form_data.get('ml_knowledge','1.1') }}" required></label>
+    <label>System design<input type="number" name="system_design" step="0.1" value="{{ form_data.get('system_design','6.7') }}" required></label>
+  </div>
+  <div class="form-section-title"><span>03</span><div><h2>Experience and activities</h2><p>Your practical learning experience</p></div></div>
+  <div class="form-grid">
+    <label>Internships<input type="number" name="internships" min="0" step="1" value="{{ form_data.get('internships','1') }}" required></label>
+    <label>Projects count<input type="number" name="projects_count" min="0" step="1" value="{{ form_data.get('projects_count','4') }}" required></label>
+    <label>Certifications<input type="number" name="certifications" min="0" step="1" value="{{ form_data.get('certifications','3') }}" required></label>
+    <label>Hackathons<input type="number" name="hackathons" min="0" step="1" value="{{ form_data.get('hackathons','0') }}" required></label>
+    <label>Extracurricular activities<input type="number" name="extracurriculars" min="0" step="1" value="{{ form_data.get('extracurriculars','0') }}" required></label>
+  </div>
+  <div class="form-footer"><p>All fields are required. Your data is used to generate this prediction.</p><button type="submit">Predict placement <span>→</span></button></div>
+</form>
+<p class="disclaimer">This result is a machine learning estimate for academic demonstration only. It does not guarantee placement.</p>
+</main><footer>© 2026 PlaceWise · Student Placement Prediction System</footer></body></html>

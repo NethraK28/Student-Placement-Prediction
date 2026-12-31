@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>About | PlaceWise</title><link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}"></head>
+<body>
+<header class="navbar">
+  <a class="brand" href="/"><span class="brand-mark">P</span> Place<span>Wise</span></a>
+  <nav>
+    <a class="{{ 'active' if active == 'home' else '' }}" href="/">Home</a>
+    <a class="{{ 'active' if active == 'about' else '' }}" href="/about">About</a>
+    <a class="{{ 'active' if active == 'methodology' else '' }}" href="/methodology">Methodology</a>
+    <a class="{{ 'active' if active == 'predict' else '' }}" href="/predict">Predict</a>
+    <a class="{{ 'active' if active == 'contact' else '' }}" href="/contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="/predict">Try prediction <span>↗</span></a>
+</header>
+
+<main class="page-wrap">
+<section class="page-hero"><div class="eyebrow">GET TO KNOW THE PROJECT</div><h1>About <em>PlaceWise</em></h1><p>A machine learning-based classification web application that predicts a student's placement category using academic, technical and personal development features.</p></section>
+<section class="about-grid"><div class="about-card large"><span class="card-tag">01 / OVERVIEW</span><div class="big-symbol">◎</div><h2>What is this project?</h2><p>PlaceWise is a student placement prediction system. It accepts student details such as branch, college tier, CGPA, backlogs, technical skills, aptitude, internships and project experience. The trained classification model uses these details to predict whether the student is likely to be placed according to the patterns learned from its training dataset.</p></div>
+<div class="about-card"><span class="card-tag">02 / PURPOSE</span><div class="small-symbol">✦</div><h2>Project objective</h2><p>To demonstrate how machine learning classification can analyse student-related data and provide a predicted placement category.</p></div>
+<div class="about-card"><span class="card-tag">03 / TECHNOLOGY</span><div class="small-symbol">⌘</div><h2>Built with</h2><p>Python, Flask, Scikit-learn, HTML and CSS. The trained SVC model and branch label encoder are loaded from pickle files.</p></div></section>
+<section class="notice"><b>Important note</b><p>This is an academic prediction tool. Its output is an estimate from the trained model, not a guarantee of employment or an official recruitment decision.</p></section>
+</main><footer>© 2026 PlaceWise · Student Placement Prediction System</footer></body></html>

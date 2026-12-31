@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | PlaceWise</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="/"><span class="brand-mark">P</span> Place<span>Wise</span></a>
+  <nav>
+    <a class="{{ 'active' if active == 'home' else '' }}" href="/">Home</a>
+    <a class="{{ 'active' if active == 'about' else '' }}" href="/about">About</a>
+    <a class="{{ 'active' if active == 'methodology' else '' }}" href="/methodology">Methodology</a>
+    <a class="{{ 'active' if active == 'predict' else '' }}" href="/predict">Predict</a>
+    <a class="{{ 'active' if active == 'contact' else '' }}" href="/contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="/predict">Try prediction <span>↗</span></a>
+</header>
+
+<main>
+  <section class="contact-section">
+    <div class="contact-layout">
+      <div class="contact-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> SUPPORT &amp; PROJECT INFORMATION</div>
+        <h1>Get in <span>Touch</span></h1>
+        <p class="intro">Have questions about the Student Placement Prediction System? Send us a message or explore the project information below.</p>
+
+        <div class="student-scene" aria-label="Student learning and career journey illustration">
+          <div class="scene-icon">🎓</div>
+          <div class="scene-copy"><strong>Learn · Prepare · Grow</strong><small>Skills, academics and career readiness</small></div>
+          <div class="scene-bubble">🏫 <span>→</span> 💼</div>
+        </div>
+
+        <div class="project-details">
+          <a class="detail-card" href="/about">
+            <span class="detail-icon">⌂</span>
+            <span><small>PROJECT</small><strong>Student Placement Prediction</strong></span>
+            <b class="detail-arrow">↗</b>
+          </a>
+          <a class="detail-card" href="/methodology">
+            <span class="detail-icon">✧</span>
+            <span><small>ALGORITHM</small><strong>Support Vector Classifier (SVC)</strong></span>
+            <b class="detail-arrow">↗</b>
+          </a>
+          <a class="detail-card" href="/predict">
+            <span class="detail-icon">◎</span>
+            <span><small>TRY THE SYSTEM</small><strong>Placement Prediction Tool</strong></span>
+            <b class="detail-arrow">↗</b>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-heading">
+          <span class="form-kicker">SEND US A MESSAGE</span>
+          <h2>We'd love to hear from you.</h2>
+          <p>Fill in the details below and share your question.</p>
+        </div>
+        {% if sent %}
+          <div class="success-message" role="status"><strong>Thank you, {{ submitted_name }}!</strong><br>Your message was received in this demo. It has not been emailed or stored.</div>
+        {% endif %}
+        <form method="POST" action="/contact">
+          <label for="name">YOUR NAME</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Your name" required maxlength="80" value="{{ form_data.get('name', '') }}">
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="email">EMAIL ADDRESS</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" required maxlength="120" value="{{ form_data.get('email', '') }}">
+            </div>
+            <div class="field-group">
+              <label for="phone">PHONE NUMBER <span>(OPTIONAL)</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="Your phone number" maxlength="20" value="{{ form_data.get('phone', '') }}">
+            </div>
+          </div>
+
+          <label for="message">YOUR MESSAGE</label>
+          <textarea id="message" name="message" placeholder="How can we help you?" rows="5" required maxlength="1000">{{ form_data.get('message', '') }}</textarea>
+          <button type="submit">Send Message <span>➤</span></button>
+          <p class="form-note">Academic project demo · This form does not send emails.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-about">
+    <a class="footer-logo" href="/"><span class="brand-mark">P</span> PlaceWise</a>
+    <p>Exploring student placement patterns through machine learning.</p>
+    <span class="copyright">© 2026 PlaceWise · Academic Project</span>
+  </div>
+  <div class="footer-links">
+    <h3>NAVIGATION</h3>
+    <a href="/">Home</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/predict">Predict</a>
+  </div>
+  <div class="footer-links">
+    <h3>PROJECT</h3>
+    <span>Machine Learning</span><span>Classification · SVC</span><span>Python &amp; Flask</span><span>HTML &amp; CSS</span>
+  </div>
+  <div class="footer-note">
+    <h3>READY TO EXPLORE?</h3>
+    <p>Try the prediction tool and see how the model classifies a student profile.</p>
+    <a href="/predict">Open prediction tool <b>→</b></a>
+  </div>
+</footer>
+</body>
+</html>

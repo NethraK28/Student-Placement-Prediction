@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Methodology | PlaceWise</title><link rel="stylesheet" href="{{ url_for('static', filename='methodology.css') }}"></head>
+<body>
+<header class="navbar">
+  <a class="brand" href="/"><span class="brand-mark">P</span> Place<span>Wise</span></a>
+  <nav>
+    <a class="{{ 'active' if active == 'home' else '' }}" href="/">Home</a>
+    <a class="{{ 'active' if active == 'about' else '' }}" href="/about">About</a>
+    <a class="{{ 'active' if active == 'methodology' else '' }}" href="/methodology">Methodology</a>
+    <a class="{{ 'active' if active == 'predict' else '' }}" href="/predict">Predict</a>
+    <a class="{{ 'active' if active == 'contact' else '' }}" href="/contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="/predict">Try prediction <span>↗</span></a>
+</header>
+
+<main class="page-wrap"><section class="page-hero"><div class="eyebrow">HOW THE SYSTEM WORKS</div><h1>From student data to <em>prediction.</em></h1><p>The project follows a machine learning classification workflow to process input features and generate a placement category.</p></section>
+<section class="steps">
+<div class="step"><div class="step-no">01</div><div><span>DATA INPUT</span><h2>Collect student details</h2><p>The user enters branch, college tier, CGPA, backlogs, coding skills, DSA, aptitude, communication, ML knowledge, system design, internships, projects, certifications, hackathons and extracurricular activities.</p></div><div class="step-icon">▤</div></div>
+<div class="step"><div class="step-no">02</div><div><span>PREPROCESSING</span><h2>Encode and arrange features</h2><p>The branch is converted using the saved LabelEncoder. College tier is mapped to numeric values. All features are arranged in the exact order used when training the model.</p></div><div class="step-icon">⌘</div></div>
+<div class="step"><div class="step-no">03</div><div><span>CLASSIFICATION</span><h2>Apply the SVC model</h2><p>The saved Support Vector Classifier (SVC) receives the prepared feature list and predicts a class label: 1 or 0.</p></div><div class="step-icon">◈</div></div>
+<div class="step"><div class="step-no">04</div><div><span>RESULT</span><h2>Display the outcome</h2><p>The application displays “Student will be placed” for class 1 and “Student may need more preparation” for class 0.</p></div><div class="step-icon">✓</div></div>
+</section>
+<section class="tech-strip"><span>TOOLS USED</span><b>Python</b><b>Flask</b><b>Scikit-learn</b><b>HTML</b><b>CSS</b><b>SVC</b></section>
+</main><footer>© 2026 PlaceWise · Student Placement Prediction System</footer></body></html>
